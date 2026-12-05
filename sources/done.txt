@@ -1,0 +1,1 @@
+# Sources épuisées ou écartées : le Mac les supprime de la release « sources ».

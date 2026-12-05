@@ -1,0 +1,41 @@
+# RUSH. — RUNBOOK de la tâche quotidienne
+
+Chaîne : **RUSH | Reportages & Immersions**. Slogan « Rien n'est coupé. ». Repost amélioré d'extraits de reportages **français** en immersion.
+TikTok : compte @tamkoplay renommé RUSH (identifiant → @rushdocs ou @rush.docs après le 13/12). YouTube : « RUSH » @rushdocs.
+**Connexions de publication : voir « Comptes » ci-dessous. Si un compte n'y figure pas encore, ne rien publier dessus.**
+Ne JAMAIS toucher aux autres comptes Zernio / canaux Buffer (TELLR, REPLIK, Partners in Vice, DrMetrix…).
+
+## Comptes
+- TikTok RUSH : Zernio, compte `A_RENSEIGNER` (à connecter par Mathieu).
+- YouTube RUSH : Zernio ou Buffer, `A_RENSEIGNER`.
+Tant que `A_RENSEIGNER` : monter les vidéos, les héberger, et répondre « RUSH : vidéos prêtes, compte pas encore connecté ».
+
+## Règles éditoriales (décidées par Mathieu, font foi)
+- **Reportages d'immersion** : contrôles routiers, gendarmerie/police sur la route, urgences/SAMU, pompiers, douane, métiers de nuit, galères du quotidien, situations absurdes. Le meilleur : un échange qui claque (réplique, excuse improbable, chiffre choc : vitesse, âge, amende).
+- **Interdit** : violence, sang, scènes choquantes, mineurs identifiables en difficulté, politique, religion, immigration. En cas de doute → on écarte.
+- **Sources horizontales uniquement** (magazines, docs : Enquête Choc, Enquête d'action, 90' Enquêtes, Zone interdite, Brigades d'élite…). Jamais de Shorts ni de vidéos déjà sous-titrées.
+- Les 3 coups d'entrée = l'histoire en 3 temps courts tirés de l'extrait (ex. « IL ROULE » / « 157 KM/H » / « SANS PERMIS. »). Sous-titres fidèles (corriger la transcription, censurer les gros mots). Aucun jugement sur les personnes.
+- Durée finale **61 à 90 s** (≈1,3 s d'entrée + extrait 57-85 s + 2,5 s de fin).
+
+## Sources (le Mac de Mathieu télécharge, la tâche monte)
+Même circuit que REPLIK : la tâche écrit `sources/todo.txt` (`id | lien | auto | auto`), Mathieu lance REPLIK-sources sur le Mac (boucle replik/outratl/tellr/rush), le Mac dépose la vidéo entière (≤ 25 min) + `<id>.info.json` dans la release `sources` de shinkoco/rush-videos. Lecture : `gh api repos/shinkoco/rush-videos/releases`, téléchargement `curl -L -H "Accept: application/octet-stream" -H "Authorization: token $(gh auth token)" <asset.url>`. Source épuisée → id dans `sources/done.txt` (le Mac supprime).
+
+### Remplir todo.txt (mardi, jeudi, samedi)
+Recherche sans téléchargement : `yt-dlp --flat-playlist --print "%(id)s | %(duration)s | %(view_count)s | %(channel)s | %(title)s" "https://www.youtube.com/results?search_query=<requête>&sp=EgIYAw%3D%3D"` (4-20 min).
+Requêtes : « enquête choc contrôle routier », « gendarmes chauffards », « urgences nuit immersion », « douane immersion », « pompiers intervention reportage », « 90 minutes enquêtes », « brigades d'élite ». Vues élevées, titres en français. Samedi ~8, mardi/jeudi ~4. Jamais un id déjà dans done.txt.
+
+## Production (chaque jour, 2 vidéos)
+1. `pip install --break-system-packages faster-whisper opencv-python-headless yt-dlp` ; ffmpeg présent.
+2. Transcription `python3 tools/transcribe.py <fichier> > mots.txt`, choix du **meilleur passage** (57-85 s, commence sur l'action, pas de temps mort), noté dans `published.json` (une source peut donner 2-3 extraits sans recouvrement).
+3. `clips/AAAA-MM-JJ/<slug>.json` (format en tête de `tools/make_rush.py` : src, start, end, region si bandeaux/logos incrustés, intro ×3, source « Chaîne · Émission », captions avec *mot clé*, punch optionnel sur un chiffre fort), puis `nohup python3 tools/make_rush.py spec.json out.mp4` (3-6 min). NE PAS modifier la charte.
+4. Contrôle : durée 61-90 s (ffprobe) + UNE planche de 6 images regardée (entrée lisible, sous-titres complets, pas de visage gênant coupé, rien de choquant).
+5. Hébergement : branche orpheline `publish` (vidéos du jour et de la veille uniquement, push -f). URL `https://raw.githubusercontent.com/shinkoco/rush-videos/publish/AAAA-MM-JJ/<slug>.mp4`, attendre 200.
+
+## Publication (TOUT EN AUTOMATIQUE, jamais de brouillon)
+- TikTok : 2 posts à **12:40 et 19:40** (Europe/Paris), réglages TikTok publics (draft false, PUBLIC_TO_EVERYONE, commentaires/duo/stitch ouverts, contentPreviewConfirmed et expressConsentGiven true). Jamais deux posts sur le même créneau.
+- Légende : 1 phrase factuelle avec mot-clé au début (« Contrôle routier : … », « Urgences : … ») + « 🎥 <Émission> » + 5 hashtags : #rush + 2 de sujet + 2 parmi #reportage #immersion #documentaire #enquete. Jamais #fyp #pourtoi.
+- YouTube : les 2 mêmes vidéos en Shorts à 12:55 et 19:55, titre ≤ 95 caractères (mot-clé au début), catégorie Divertissement (24), public, pas pour enfants. Description : légende + « RUSH. Rien n'est coupé. Abonne-toi. » + 3 hashtags.
+- Mettre à jour `published.json`, commit + push sur main.
+
+## Communication
+Réponse finale = UNE ligne « RUSH : OK ». Si erreur : 2-3 phrases en français. Plus de sources → « RUSH : plus de sources, double-clique sur REPLIK-sources ».

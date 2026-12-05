@@ -1,0 +1,14 @@
+# Liste des sources à télécharger (remplie par la tâche RUSH).
+# Format : identifiant | lien | début (s) | fin (s)
+# RÈGLES : reportages HORIZONTAUX (docs, magazines, immersions), jamais de Shorts ni de vidéos déjà sous-titrées.
+# début/fin = auto : le Mac télécharge la vidéo ENTIÈRE (25 min max) ; la tâche choisit le meilleur moment.
+# Sujets : contrôles routiers, urgences, pompiers, douane, métiers, galères du quotidien, situations absurdes.
+# PAS de violence ni de scènes choquantes, pas de mineurs identifiables en difficulté, pas de politique.
+ec-bretagne-chauffards | https://www.youtube.com/watch?v=tYK3yPM_e-4 | auto | auto
+ec-peripherique-chauffards | https://www.youtube.com/watch?v=HUWt9m7XifU | auto | auto
+ec-flashe-157 | https://www.youtube.com/watch?v=-yrVnHU5O08 | auto | auto
+ec-nice-refus-obtemperer | https://www.youtube.com/watch?v=22xmHQmSluI | auto | auto
+ec-urgences-marseille | https://www.youtube.com/watch?v=GRp5egmdSJg | auto | auto
+be-douane-havre-jouets | https://www.youtube.com/watch?v=YXIh8jYKENU | auto | auto
+rmc-conducteur-ivre | https://www.youtube.com/watch?v=1bVAY04X6zw | auto | auto
+ec-chiens-policiers | https://www.youtube.com/watch?v=PCcBgz2-H9g | auto | auto
