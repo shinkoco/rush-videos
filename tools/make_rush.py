@@ -16,8 +16,8 @@ spec.json :
 }
 Charte RUSH (validée le 05/12/2026) : rouge #E61E24, noir #080808, blanc ; police Archivo (900) ;
 logo = étiquette penchée « RUSH » ; slogan « Rien n'est coupé. ».
-Entrée : 3 cartes plein écran (rouge / noir / rouge) qui tombent avec un boum.
-Flash rouge + whoosh à chaque changement de plan. Sous-titres en capitales, mot-clé surligné rouge.
+Entrée : 3 coups sur voile rouge / noir / rouge translucide par-dessus la vidéo, avec un boum chacun.
+Flash rouge (sans son) à chaque changement de plan. Sous-titres en capitales, mot-clé surligné rouge.
 Mise en page plan par plan : 2 visages = écran divisé, 1 visage = plein écran, aucun = plan entier sur fond flouté.
 """
 import json, os, re, subprocess, sys, tempfile, wave
@@ -77,9 +77,13 @@ def tag(d, x, y, size=64, bg=R, fg=Wt):
     return h
 
 
-def slam(text, bg, fg, k):
-    """Carte d'entrée : le texte tombe (grossit puis se pose sur 3 images)."""
-    im = Image.new("RGB", (W, H), bg); d = ImageDraw.Draw(im)
+def slam(text, bg, fg, k, under=None):
+    """Coup d'entrée : voile rouge ou noir translucide sur la vidéo, le texte tombe (grossit puis se pose)."""
+    if under is None:
+        im = Image.new("RGB", (W, H), bg)
+    else:
+        im = under.convert("RGBA"); im.alpha_composite(Image.new("RGBA", (W, H), bg + (170 if bg == R else 190,))); im = im.convert("RGB")
+    d = ImageDraw.Draw(im)
     s = [1.25, 1.1, 1.0][min(k, 2)]
     maxw = W - 2 * SAFE_L                      # 840 px : zone sûre TikTok
     words = []
@@ -130,13 +134,13 @@ def caption_img(text):
 
 
 def end_img():
-    im = Image.new("RGB", (W, H), K); d = ImageDraw.Draw(im)
+    im = Image.new("RGB", (W, H), R); d = ImageDraw.Draw(im)
     f = A(170); tw = d.textlength("RUSH", font=f)
-    tag(d, (W - tw - 200) / 2, 700, 170, bg=R, fg=K)
+    tag(d, (W - tw - 200) / 2, 700, 170, bg=K, fg=Wt)
     d.text((W / 2, 1060), "Rien n'est coupé.", font=A(64, 800), fill=Wt, anchor="mm")
     fb = A(42, 800); bw = d.textlength("ABONNE-TOI", font=fb) + 90
-    d.rectangle([(W - bw) / 2, 1200, (W + bw) / 2, 1290], fill=R)
-    d.text((W / 2, 1245), "ABONNE-TOI", font=fb, fill=K, anchor="mm")
+    d.rectangle([(W - bw) / 2, 1200, (W + bw) / 2, 1290], fill=K)
+    d.text((W / 2, 1245), "ABONNE-TOI", font=fb, fill=Wt, anchor="mm")
     return im
 
 
@@ -342,7 +346,7 @@ def main(spec_path, out):
     intro = spec.get("intro", [])[:3]
     t_in = STEP * len(intro)
     end_s = spec.get("end_secs", 2.5)
-    total = t_in + clip_len + end_s
+    total = clip_len + end_s                     # l'entrée se joue PAR-DESSUS le début de l'extrait
 
     static = overlay_static(spec)
     caps = sorted(spec.get("captions", []))
@@ -358,18 +362,19 @@ def main(spec_path, out):
     last = None
     for i in range(int(total * FPS)):
         t = i / FPS
-        if t < t_in:
-            j = int(t / STEP); k = int((t - j * STEP) * FPS)
-            bg, fg = colors[j]
-            im = slam(intro[j], bg, fg, k)
-        elif t < t_in + clip_len:
+        if t < clip_len:
             raw = dec.stdout.read(W * H * 3)
             if len(raw) == W * H * 3:
                 last = raw
             if last is None:
                 continue
-            ct = t - t_in
+            ct = t
             im = Image.fromarray(np.frombuffer(last, np.uint8).reshape(H, W, 3))
+            if t < t_in:
+                j = int(t / STEP); k = int((t - j * STEP) * FPS)
+                bg, fg = colors[j]
+                enc.stdin.write(slam(intro[j], bg, fg, k, under=im).tobytes())
+                continue
             for pt, txt in punches:
                 dz = ct - pt
                 if 0 <= dz < 1.2:
@@ -389,7 +394,7 @@ def main(spec_path, out):
                         if d.textlength(txt, font=f) < W - 120:
                             break
                     d.text((W / 2, 900), txt, font=f, fill=R, anchor="mm", stroke_width=10, stroke_fill=K)
-            for c in [0.0] + cuts:
+            for c in [t_in] + [c for c in cuts if c > t_in]:
                 if 0 <= ct - c < 2 / FPS:
                     d.rectangle([0, 0, W, H], fill=R + (200 if ct - c < 1 / FPS else 110,))
             im = im.convert("RGB")
@@ -404,17 +409,14 @@ def main(spec_path, out):
         a = int(t * SR); mix[a:a + len(s)] += g * s[:max(0, L - a)]
     for j in range(len(intro)):
         put(boom(), j * STEP, 0.9)
-    for c in [0.0] + cuts:
-        put(whoosh(), t_in + c - 0.05, 0.6)
     for pt, _ in punches:
-        put(boom(0.6), t_in + pt, 1.0)
-    put(boom(0.6), t_in + clip_len, 0.8)
+        put(boom(0.6), pt, 1.0)
+    put(boom(0.6), clip_len, 0.8)
     sfx = os.path.join(tmp, "sfx.wav")
     with wave.open(sfx, "w") as w:
         w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((np.clip(mix, -1, 1) * 32000).astype(np.int16).tobytes())
-    ms = int(t_in * 1000)
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", vid, "-i", base, "-i", sfx, "-filter_complex",
-                    f"[1:a]adelay={ms}|{ms},apad[s];[2:a]aformat=channel_layouts=stereo[f];[s][f]amix=inputs=2:normalize=0:duration=first[a]",
+                    f"[1:a]apad[s];[2:a]aformat=channel_layouts=stereo[f];[s][f]amix=inputs=2:normalize=0:duration=first[a]",
                     "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-ar", "48000", "-t", f"{total:.2f}",
                     "-movflags", "+faststart", out], check=True)
     print("OK", out, f"{total:.1f}s")
