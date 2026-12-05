@@ -21,9 +21,9 @@ Même circuit que REPLIK : la tâche écrit `sources/todo.txt` (`id | lien | aut
 
 ### Remplir todo.txt (mardi, jeudi, samedi)
 Recherche sans téléchargement : `yt-dlp --flat-playlist --print "%(id)s | %(duration)s | %(view_count)s | %(channel)s | %(title)s" "https://www.youtube.com/results?search_query=<requête>&sp=EgIYAw%3D%3D"` (4-20 min).
-Requêtes : « enquête choc contrôle routier », « gendarmes chauffards », « urgences nuit immersion », « douane immersion », « pompiers intervention reportage », « 90 minutes enquêtes », « brigades d'élite ». Vues élevées, titres en français. Samedi ~8, mardi/jeudi ~4. Jamais un id déjà dans done.txt.
+Requêtes : « enquête choc contrôle routier », « gendarmes chauffards », « urgences nuit immersion », « douane immersion », « pompiers intervention reportage », « 90 minutes enquêtes », « brigades d'élite ». Vues élevées, titres en français. Samedi ~14, mardi/jeudi ~6 (test volume). Jamais un id déjà dans done.txt.
 
-## Production (chaque jour, 2 vidéos)
+## Production (chaque jour, 4 vidéos — TEST VOLUME du 06/12 au 19/12/2026)
 1. `pip install --break-system-packages faster-whisper opencv-python-headless yt-dlp` ; ffmpeg présent.
 2. Transcription `python3 tools/transcribe.py <fichier> > mots.txt`, choix du **meilleur passage** (57-85 s, commence sur l'action, pas de temps mort), noté dans `published.json` (une source peut donner 2-3 extraits sans recouvrement).
 3. `clips/AAAA-MM-JJ/<slug>.json` (format en tête de `tools/make_rush.py` : src, start, end, region si bandeaux/logos incrustés, intro ×3, source « Chaîne · Émission », captions avec *mot clé*, punch optionnel sur un chiffre fort), puis `nohup python3 tools/make_rush.py spec.json out.mp4` (3-6 min). NE PAS modifier la charte.
@@ -31,9 +31,9 @@ Requêtes : « enquête choc contrôle routier », « gendarmes chauffards », �
 5. Hébergement : branche orpheline `publish` (vidéos du jour et de la veille uniquement, push -f). URL `https://raw.githubusercontent.com/shinkoco/rush-videos/publish/AAAA-MM-JJ/<slug>.mp4`, attendre 200.
 
 ## Publication (TOUT EN AUTOMATIQUE, jamais de brouillon)
-- TikTok : 2 posts à **12:40 et 19:40** (Europe/Paris), réglages TikTok publics (draft false, PUBLIC_TO_EVERYONE, commentaires/duo/stitch ouverts, contentPreviewConfirmed et expressConsentGiven true). Jamais deux posts sur le même créneau.
+- TikTok : 4 posts à **11:40, 15:40, 19:40 et 22:10** (Europe/Paris ; si une vidéo est faible, ne pas la publier, 3 suffisent), réglages TikTok publics (draft false, PUBLIC_TO_EVERYONE, commentaires/duo/stitch ouverts, contentPreviewConfirmed et expressConsentGiven true). Jamais deux posts sur le même créneau.
 - Légende : 1 phrase factuelle avec mot-clé au début (« Contrôle routier : … », « Urgences : … ») + « 🎥 <Émission> » + 5 hashtags : #rush + 2 de sujet + 2 parmi #reportage #immersion #documentaire #enquete. Jamais #fyp #pourtoi.
-- YouTube (Zernio, youtube_settings type short) : les 2 mêmes vidéos en Shorts à 12:55 et 19:55, titre ≤ 95 caractères (mot-clé au début), catégorie Divertissement (24), public, pas pour enfants. Description : légende + « RUSH. Rien n'est coupé. Abonne-toi. » + 3 hashtags.
+- YouTube (Zernio, youtube_settings type short) : les 2 meilleures vidéos du jour en Shorts à 12:55 et 19:55, titre ≤ 95 caractères (mot-clé au début), catégorie Divertissement (24), public, pas pour enfants. Description : légende + « RUSH. Rien n'est coupé. Abonne-toi. » + 3 hashtags.
 - Mettre à jour `published.json`, commit + push sur main.
 
 ## Communication
@@ -48,3 +48,7 @@ Réponse finale = UNE ligne « RUSH : OK ». Si erreur : 2-3 phrases en françai
   "trend": {labels 7 jours, series par plateforme}, "videos": [vidéos publiées avec vues], "notes": [phrases courtes], "analyses": [bilan chaque lundi : {date, title, tag, summary, points, decisions}] }}
 Chiffres via Zernio (analytics_get_analytics / analytics_get_daily_metrics / accounts_get_follower_stats) ou Buffer (metrics), un seul appel par source. JAMAIS de chiffre inventé : null si inconnu.
 SILENCE : `alerts` (préfixées « RUSH : ») = UNIQUEMENT erreurs et gros blocages non résolus (publication refusée, compte déconnecté, plus de sources). Tout le reste dans `notes`. Relire le fichier avant d'écrire, ne remplacer que les clés mises à jour. Commit + push avec le reste.
+
+
+## TEST VOLUME (décision de Mathieu du 05/12/2026)
+Du 06/12 au 19/12 : 4 TikTok par jour (YouTube : 2 Shorts). La qualité prime : jamais un moment moyen pour remplir un créneau. Le samedi 19/12, ajouter une entrée dans `analyses` du hub : vues moyennes par vidéo, abonnés gagnés, décision garder / baisser / monter.
