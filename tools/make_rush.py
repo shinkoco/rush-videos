@@ -69,7 +69,7 @@ def layout(d, toks, fnt, maxw):
 
 
 # ---------- habillage ----------
-def tag(d, x, y, size=64, bg=R, fg=K):
+def tag(d, x, y, size=64, bg=R, fg=Wt):
     f = A(size); tw = d.textlength("RUSH", font=f)
     h = size * 1.44; sk = size * 0.34; w = tw + size * 0.9
     d.polygon([(x + sk, y), (x + w + sk, y), (x + w, y + h), (x, y + h)], fill=bg)
@@ -80,17 +80,24 @@ def tag(d, x, y, size=64, bg=R, fg=K):
 def slam(text, bg, fg, k):
     """Carte d'entrée : le texte tombe (grossit puis se pose sur 3 images)."""
     im = Image.new("RGB", (W, H), bg); d = ImageDraw.Draw(im)
-    s = [1.35, 1.12, 1.0][min(k, 2)]
-    for size in (230, 200, 170, 140, 120):
-        f = A(int(size * s))
-        words = text.split(" ")
-        lines = [text] if d.textlength(text, font=f) <= W - 160 else words
-        if all(d.textlength(l, font=f) <= W - 140 for l in lines):
+    s = [1.25, 1.1, 1.0][min(k, 2)]
+    maxw = W - 2 * SAFE_L                      # 840 px : zone sûre TikTok
+    words = []
+    for w in text.split(" "):                  # la ponctuation seule reste collée au mot d'avant
+        if words and not any(c.isalnum() for c in w):
+            words[-1] += " " + w
+        else:
+            words.append(w)
+    for size in range(240, 60, -10):
+        f0 = A(size)
+        lines = [text] if d.textlength(text, font=f0) * 1.25 <= maxw else words
+        if all(d.textlength(l, font=f0) * 1.25 <= maxw for l in lines) and len(lines) * size * 1.02 <= 900:
             break
+    f = A(int(size * s))
     lh = int(size * s * 1.02); y = H / 2 - lh * len(lines) / 2
     for l in lines:
         d.text((W / 2, y + lh / 2), l, font=f, fill=fg, anchor="mm"); y += lh
-    tag(d, SAFE_L, SAFE_T, bg=K if bg == R else R, fg=Wt if bg == R else K)
+    tag(d, SAFE_L, SAFE_T, bg=K if bg == R else R, fg=Wt)
     return im
 
 
@@ -168,7 +175,7 @@ def faces(frame):
     _, fs = DET.detect(frame)
     out = []
     for r in (fs if fs is not None else []):
-        if r[2] < h * 0.12:
+        if r[2] < h * 0.07:
             continue
         out.append((r[0] + r[2] / 2, r[1] + r[3] / 2, r[2], r))
     return sorted(out, key=lambda f: -f[2])[:2]
@@ -246,7 +253,7 @@ def render_base(spec, out):
             if not ok:
                 continue
             fr = fr[ry:ry + rh, rx:rx + rw]
-            fs = [f for f in faces(fr) if f[2] > rh * 0.09]
+            fs = [f for f in faces(fr) if f[2] > rh * 0.06]
             keys.append((tt, sorted(fs, key=lambda f: f[0])))
         counts = [min(len(k[1]), 2) for k in keys]
         mode = max(set(counts), key=counts.count) if counts else 0
@@ -307,17 +314,18 @@ def render_base(spec, out):
 
 
 def wide_full(frame):
-    """Plan entier (rien n'est coupé) centré sur un fond flouté plein écran."""
+    """Plan large : découpe au centre (format 4:5) agrandie sur toute la largeur, fond flouté autour."""
     h, w = frame.shape[:2]
-    bg = cv2.GaussianBlur(cv2.resize(frame, (int(H * w / h), H))[:, :W] if int(H * w / h) >= W else cv2.resize(frame, (W, H)), (0, 0), 30)
-    bg = cv2.resize(bg, (W, H))
-    fh = int(W * h / w)
-    fg = cv2.resize(frame, (W, fh), interpolation=cv2.INTER_CUBIC)
+    cw = min(w, int(h * 0.8))
+    x = (w - cw) // 2
+    crop = frame[:, x:x + cw]
+    fh = min(int(W * h / cw), H)
+    fg = cv2.resize(crop, (W, fh), interpolation=cv2.INTER_CUBIC)
+    bg = cv2.GaussianBlur(cv2.resize(crop, (W, H)), (0, 0), 30)
+    bg = (bg * 0.5).astype(np.uint8)
     y = (H - fh) // 2
-    bg = (bg * 0.55).astype(np.uint8)
     bg[y:y + fh] = fg
     return bg
-
 
 
 def main(spec_path, out):

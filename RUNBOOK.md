@@ -2,13 +2,12 @@
 
 Chaîne : **RUSH | Reportages & Immersions**. Slogan « Rien n'est coupé. ». Repost amélioré d'extraits de reportages **français** en immersion.
 TikTok : compte @tamkoplay renommé RUSH (identifiant → @rushdocs ou @rush.docs après le 13/12). YouTube : « RUSH » @rushdocs.
-**Connexions de publication : voir « Comptes » ci-dessous. Si un compte n'y figure pas encore, ne rien publier dessus.**
 Ne JAMAIS toucher aux autres comptes Zernio / canaux Buffer (TELLR, REPLIK, Partners in Vice, DrMetrix…).
 
 ## Comptes
-- TikTok RUSH : Zernio, compte `A_RENSEIGNER` (à connecter par Mathieu).
-- YouTube RUSH : Zernio ou Buffer, `A_RENSEIGNER`.
-Tant que `A_RENSEIGNER` : monter les vidéos, les héberger, et répondre « RUSH : vidéos prêtes, compte pas encore connecté ».
+- TikTok RUSH : Zernio, compte `6b14370d9ce8f574021d1435` (@tamkoplay, renommé RUSH).
+- YouTube RUSH : Zernio, compte `6b1437210b7554c960f39a5d` (@rushdocs).
+Publication via Zernio `call_tool posts_create_post` (scheduled_for + timezone Europe/Paris, account_id explicite).
 
 ## Règles éditoriales (décidées par Mathieu, font foi)
 - **Reportages d'immersion** : contrôles routiers, gendarmerie/police sur la route, urgences/SAMU, pompiers, douane, métiers de nuit, galères du quotidien, situations absurdes. Le meilleur : un échange qui claque (réplique, excuse improbable, chiffre choc : vitesse, âge, amende).
@@ -34,7 +33,7 @@ Requêtes : « enquête choc contrôle routier », « gendarmes chauffards », �
 ## Publication (TOUT EN AUTOMATIQUE, jamais de brouillon)
 - TikTok : 2 posts à **12:40 et 19:40** (Europe/Paris), réglages TikTok publics (draft false, PUBLIC_TO_EVERYONE, commentaires/duo/stitch ouverts, contentPreviewConfirmed et expressConsentGiven true). Jamais deux posts sur le même créneau.
 - Légende : 1 phrase factuelle avec mot-clé au début (« Contrôle routier : … », « Urgences : … ») + « 🎥 <Émission> » + 5 hashtags : #rush + 2 de sujet + 2 parmi #reportage #immersion #documentaire #enquete. Jamais #fyp #pourtoi.
-- YouTube : les 2 mêmes vidéos en Shorts à 12:55 et 19:55, titre ≤ 95 caractères (mot-clé au début), catégorie Divertissement (24), public, pas pour enfants. Description : légende + « RUSH. Rien n'est coupé. Abonne-toi. » + 3 hashtags.
+- YouTube (Zernio, youtube_settings type short) : les 2 mêmes vidéos en Shorts à 12:55 et 19:55, titre ≤ 95 caractères (mot-clé au début), catégorie Divertissement (24), public, pas pour enfants. Description : légende + « RUSH. Rien n'est coupé. Abonne-toi. » + 3 hashtags.
 - Mettre à jour `published.json`, commit + push sur main.
 
 ## Communication
