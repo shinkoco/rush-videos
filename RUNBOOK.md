@@ -52,3 +52,9 @@ SILENCE : `alerts` (préfixées « RUSH : ») = UNIQUEMENT erreurs et gros bloca
 
 ## TEST VOLUME (décision de Mathieu du 05/12/2026)
 Du 06/12 au 19/12 : 4 TikTok par jour (YouTube : 2 Shorts). La qualité prime : jamais un moment moyen pour remplir un créneau. Le samedi 19/12, ajouter une entrée dans `analyses` du hub : vues moyennes par vidéo, abonnés gagnés, décision garder / baisser / monter.
+
+## DROITS : sources bloquées (décision du 06/12/2026)
+Le 06/12, un Short issu de « 90' Enquêtes » (TMC) a été revendiqué par Content ID et BLOQUÉ EN FRANCE sur YouTube.
+- Ne plus utiliser de sources du GROUPE TF1 (TF1, TMC, TFX, LCI : « 90' Enquêtes », « Appels d'urgence », « Sept à huit »…), ni sur TikTok ni sur YouTube. Les écarter dans todo.txt et mettre les sources déjà téléchargées dans done.txt.
+- Privilégier les chaînes YouTube de producteurs indépendants ou de documentaires mis en ligne gratuitement (Enquête Choc, Brut, Konbini, documentaires de chaînes YouTube natives…), et noter la chaîne d'origine de chaque vidéo dans published.json.
+- Si une autre émission est revendiquée (l'info apparaît dans YouTube Studio ; Mathieu la signale), ajouter son nom à cette liste.
