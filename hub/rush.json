@@ -1,14 +1,14 @@
 {
- "updated": "2026-12-05T18:10+01:00",
- "date_label": "Samedi 5 décembre",
+ "updated": "2026-12-06T09:35+01:00",
+ "date_label": "Dimanche 6 décembre",
  "alerts": [],
  "channel": {
   "name": "RUSH",
   "headline": [
-   "RUSH ",
-   "en lancement"
+   "Test volume lancé : ",
+   "4 TikTok + 2 Shorts programmés"
   ],
-  "summary": "Premier bilan après le prochain passage de la tâche.",
+  "summary": "Jour 1 du test volume (06/12 → 19/12) : 4 vidéos montées et programmées en automatique, 2 en Shorts.",
   "kpis": [
    {
     "platform": "TikTok",
@@ -29,12 +29,66 @@
   ],
   "followers": {
    "label": "Abonnés TikTok",
-   "value": null,
+   "value": 7,
    "goal": 1000
   },
-  "today": [],
-  "upcoming": [],
-  "notes": [],
-  "analyses": []
+  "today": [
+   {
+    "time": "11:40",
+    "platform": "TikTok",
+    "title": "Canard de bain 140 fois trop toxique",
+    "status": "programmé"
+   },
+   {
+    "time": "12:55",
+    "platform": "YouTube",
+    "title": "Course à 138 sur le périph",
+    "status": "programmé"
+   },
+   {
+    "time": "15:40",
+    "platform": "TikTok",
+    "title": "151 km/h sur une départementale",
+    "status": "programmé"
+   },
+   {
+    "time": "19:40",
+    "platform": "TikTok",
+    "title": "Course à 138 sur le périph",
+    "status": "programmé"
+   },
+   {
+    "time": "19:55",
+    "platform": "YouTube",
+    "title": "Flashé à 157, 1 point restant",
+    "status": "programmé"
+   },
+   {
+    "time": "22:10",
+    "platform": "TikTok",
+    "title": "Flashé à 157, 1 point restant",
+    "status": "programmé"
+   }
+  ],
+  "upcoming": [
+   {
+    "day": "Lundi 7 décembre",
+    "text": "4 TikTok + 2 Shorts (test volume)"
+   },
+   {
+    "day": "Mardi 8 décembre",
+    "text": "Remplissage de ~6 sources + 4 TikTok + 2 Shorts"
+   }
+  ],
+  "notes": [
+   "Abonnés YouTube : 15.",
+   "Sources : 2 écartées (urgences avec décès, conductrice alcoolisée) ; 4 restantes + extraits encore exploitables dans douane, périph et 157."
+  ],
+  "analyses": [],
+  "trend": {
+   "labels": [],
+   "series": {}
+  },
+  "videos": []
  }
 }

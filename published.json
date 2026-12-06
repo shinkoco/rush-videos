@@ -1,1 +1,74 @@
-[]
+[
+ {
+  "date": "2026-12-06",
+  "slug": "canard-de-bain-toxique",
+  "source": "be-douane-havre-jouets",
+  "youtube_id": "YXIh8jYKENU",
+  "start": 473.5,
+  "end": 552.9,
+  "duration": 81.9,
+  "url": "https://raw.githubusercontent.com/shinkoco/rush-videos/publish/2026-12-06/canard-de-bain-toxique.mp4",
+  "tiktok": {
+   "time": "11:40",
+   "zernio_post": "6b151cdbbc600d6253027f44",
+   "status": "programmé"
+  },
+  "youtube": null
+ },
+ {
+  "date": "2026-12-06",
+  "slug": "151-sur-departementale",
+  "source": "ec-flashe-157",
+  "youtube_id": "-yrVnHU5O08",
+  "start": 514.9,
+  "end": 597.8,
+  "duration": 85.4,
+  "url": "https://raw.githubusercontent.com/shinkoco/rush-videos/publish/2026-12-06/151-sur-departementale.mp4",
+  "tiktok": {
+   "time": "15:40",
+   "zernio_post": "6b151ceb3c032c3c5c3406be",
+   "status": "programmé"
+  },
+  "youtube": null
+ },
+ {
+  "date": "2026-12-06",
+  "slug": "course-138-periph",
+  "source": "ec-peripherique-chauffards",
+  "youtube_id": "HUWt9m7XifU",
+  "start": 316.2,
+  "end": 400.3,
+  "duration": 86.6,
+  "url": "https://raw.githubusercontent.com/shinkoco/rush-videos/publish/2026-12-06/course-138-periph.mp4",
+  "tiktok": {
+   "time": "19:40",
+   "zernio_post": "6b151cecbc600d6253027f80",
+   "status": "programmé"
+  },
+  "youtube": {
+   "time": "12:55",
+   "zernio_post": "6b151ced1ed5b931cab26707",
+   "status": "programmé"
+  }
+ },
+ {
+  "date": "2026-12-06",
+  "slug": "flashe-157-1-point",
+  "source": "ec-flashe-157",
+  "youtube_id": "-yrVnHU5O08",
+  "start": 179.4,
+  "end": 258.8,
+  "duration": 81.9,
+  "url": "https://raw.githubusercontent.com/shinkoco/rush-videos/publish/2026-12-06/flashe-157-1-point.mp4",
+  "tiktok": {
+   "time": "22:10",
+   "zernio_post": "6b151ced9ca3f64c93655de8",
+   "status": "programmé"
+  },
+  "youtube": {
+   "time": "19:55",
+   "zernio_post": "6b151cee9ca3f64c93655df1",
+   "status": "programmé"
+  }
+ }
+]
