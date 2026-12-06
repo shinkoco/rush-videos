@@ -33,7 +33,7 @@ Requêtes : « enquête choc contrôle routier », « gendarmes chauffards », �
 ## Publication (TOUT EN AUTOMATIQUE, jamais de brouillon)
 - TikTok : 4 posts à **11:40, 15:40, 19:40 et 22:10** (Europe/Paris ; si une vidéo est faible, ne pas la publier, 3 suffisent), réglages TikTok publics (draft false, PUBLIC_TO_EVERYONE, commentaires/duo/stitch ouverts, contentPreviewConfirmed et expressConsentGiven true). Jamais deux posts sur le même créneau.
 - Légende : 1 phrase factuelle avec mot-clé au début (« Contrôle routier : … », « Urgences : … ») + « 🎥 <Émission> » + 5 hashtags : #rush + 2 de sujet + 2 parmi #reportage #immersion #documentaire #enquete. Jamais #fyp #pourtoi.
-- YouTube : **EN PAUSE depuis le 06/12/2026** (Content ID : Short TMC bloqué dans le monde entier). Ne RIEN publier sur YouTube jusqu'à nouvel ordre de Mathieu. Ancienne règle, pour mémoire : les 2 meilleures vidéos du jour en Shorts à 12:55 et 19:55, titre ≤ 95 caractères (mot-clé au début), catégorie Divertissement (24), public, pas pour enfants. Description : légende + « RUSH. Rien n'est coupé. Abonne-toi. » + 3 hashtags.
+- YouTube (Zernio 6b1437210b7554c960f39a5d, youtube_settings type short) : **UNIQUEMENT des vidéos CREATIVE COMMONS DE CRÉATEURS** (décision de Mathieu du 06/12/2026, après un Short TMC bloqué dans le monde entier). Jusqu'à 2 Shorts par jour à 12:55 et 19:55, et ZÉRO si aucune vidéo CC vérifiée n'est disponible (ne jamais combler avec un reportage télé). Description : légende + « Source : <chaîne> — licence Creative Commons BY, <lien de la vidéo d'origine> » + « RUSH. Rien n'est coupé. »., titre ≤ 95 caractères (mot-clé au début), catégorie Divertissement (24), public, pas pour enfants. Description : légende + « RUSH. Rien n'est coupé. Abonne-toi. » + 3 hashtags.
 - Mettre à jour `published.json`, commit + push sur main.
 
 ## Communication
@@ -58,3 +58,12 @@ Le 06/12, un Short issu de « 90' Enquêtes » (TMC) a été revendiqué par Con
 - Ne plus utiliser de sources du GROUPE TF1 (TF1, TMC, TFX, LCI : « 90' Enquêtes », « Appels d'urgence », « Sept à huit »…), ni sur TikTok ni sur YouTube. Les écarter dans todo.txt et mettre les sources déjà téléchargées dans done.txt.
 - Privilégier les chaînes YouTube de producteurs indépendants ou de documentaires mis en ligne gratuitement (Brut, Konbini, documentaires de chaînes YouTube natives…). ATTENTION : la chaîne YouTube « Enquête Choc » remet en ligne des émissions TMC (90' Enquêtes) : la source du Short bloqué venait de là. Vérifier l'émission d'origine (titre, description, logo), pas seulement la chaîne YouTube, et noter la chaîne d'origine de chaque vidéo dans published.json.
 - Si une autre émission est revendiquée (l'info apparaît dans YouTube Studio ; Mathieu la signale), ajouter son nom à cette liste.
+
+## SOURCES CREATIVE COMMONS (décision du 06/12/2026)
+Deux familles de sources :
+1. **Reportages** (hors groupe TF1) → TikTok uniquement.
+2. **Immersions de créateurs en Creative Commons** → TikTok ET YouTube. Ex. : Voyage sans limite (immersions à l'étranger), TPZ (enquêtes de créateur), Vie Réelle (la vie dans un pays).
+Recherche : même commande yt-dlp mais avec le filtre CC `&sp=EgIwAQ%3D%3D`.
+VÉRIFICATION OBLIGATOIRE avant d'utiliser une source CC sur YouTube : (a) `license` du `<id>.info.json` contient « Creative Commons » ; (b) la chaîne est l'AUTEUR (créateur face caméra ou voix off du créateur, pas de logo de chaîne télé, pas une chaîne de compilation type « Documentaires HD France ») ; (c) pas de musique commerciale ni d'extraits télé à l'intérieur du passage choisi. Un doute = TikTok uniquement.
+Préfixer les ids CC par `cc-` dans todo.txt. Pour les vidéos de plus de 25 min, demander un extrait de 20 min (début | fin en secondes) autour du passage le plus fort (chapitres, titre).
+Mêmes interdits que le reste (pas de violence, de sexe, de politique, de religion comme sujet). Créditer la chaîne d'origine dans chaque légende TikTok (« 🎥 <Chaîne> sur YouTube »).
