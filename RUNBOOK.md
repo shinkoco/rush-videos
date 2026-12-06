@@ -33,7 +33,7 @@ Requêtes : « enquête choc contrôle routier », « gendarmes chauffards », �
 ## Publication (TOUT EN AUTOMATIQUE, jamais de brouillon)
 - TikTok : 4 posts à **11:40, 15:40, 19:40 et 22:10** (Europe/Paris ; si une vidéo est faible, ne pas la publier, 3 suffisent), réglages TikTok publics (draft false, PUBLIC_TO_EVERYONE, commentaires/duo/stitch ouverts, contentPreviewConfirmed et expressConsentGiven true). Jamais deux posts sur le même créneau.
 - Légende : 1 phrase factuelle avec mot-clé au début (« Contrôle routier : … », « Urgences : … ») + « 🎥 <Émission> » + 5 hashtags : #rush + 2 de sujet + 2 parmi #reportage #immersion #documentaire #enquete. Jamais #fyp #pourtoi.
-- YouTube (Zernio, youtube_settings type short) : les 2 meilleures vidéos du jour en Shorts à 12:55 et 19:55, titre ≤ 95 caractères (mot-clé au début), catégorie Divertissement (24), public, pas pour enfants. Description : légende + « RUSH. Rien n'est coupé. Abonne-toi. » + 3 hashtags.
+- YouTube : **EN PAUSE depuis le 06/12/2026** (Content ID : Short TMC bloqué dans le monde entier). Ne RIEN publier sur YouTube jusqu'à nouvel ordre de Mathieu. Ancienne règle, pour mémoire : les 2 meilleures vidéos du jour en Shorts à 12:55 et 19:55, titre ≤ 95 caractères (mot-clé au début), catégorie Divertissement (24), public, pas pour enfants. Description : légende + « RUSH. Rien n'est coupé. Abonne-toi. » + 3 hashtags.
 - Mettre à jour `published.json`, commit + push sur main.
 
 ## Communication
