@@ -17,7 +17,7 @@ spec.json :
 Charte RUSH (validée le 05/12/2026) : rouge #E61E24, noir #080808, blanc ; police Archivo (900) ;
 logo = étiquette penchée « RUSH » ; slogan « Rien n'est coupé. ».
 Entrée : 3 coups sur voile rouge / noir / rouge translucide par-dessus la vidéo, avec un boum chacun.
-Flash rouge (sans son) à chaque changement de plan. Sous-titres en capitales, mot-clé surligné rouge.
+Flash rouge uniquement à la sortie de l'entrée (plus aux changements de plan, jugé peu naturel le 06/12). Sous-titres en capitales, mot-clé surligné rouge.
 Mise en page plan par plan : 2 visages = écran divisé, 1 visage = plein écran, aucun = plan entier sur fond flouté.
 """
 import json, os, re, subprocess, sys, tempfile, wave
@@ -394,7 +394,7 @@ def main(spec_path, out):
                         if d.textlength(txt, font=f) < W - 120:
                             break
                     d.text((W / 2, 900), txt, font=f, fill=R, anchor="mm", stroke_width=10, stroke_fill=K)
-            for c in [t_in] + [c for c in cuts if c > t_in]:
+            for c in [t_in]:                      # flash uniquement à la sortie de l'entrée (plus aux changements de plan)
                 if 0 <= ct - c < 2 / FPS:
                     d.rectangle([0, 0, W, H], fill=R + (200 if ct - c < 1 / FPS else 110,))
             im = im.convert("RGB")
