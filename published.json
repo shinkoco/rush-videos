@@ -70,5 +70,83 @@
    "zernio_post": "6b151cee9ca3f64c93655df1",
    "status": "programmé"
   }
+ },
+ {
+  "date": "2026-12-07",
+  "slug": "peluche-7-kg-de-traction",
+  "source": "be-douane-havre-jouets",
+  "youtube_id": "YXIh8jYKENU",
+  "origin": "W9 · Brigades d'élite (Éléphant)",
+  "start": 297.9,
+  "end": 378.3,
+  "duration": 82.9,
+  "url": "https://raw.githubusercontent.com/shinkoco/rush-videos/publish/2026-12-07/peluche-7-kg-de-traction.mp4",
+  "tiktok": {
+   "time": "11:40",
+   "zernio_post": "6b166d4892e68cf1287668c1",
+   "status": "programmé"
+  },
+  "youtube": null
+ },
+ {
+  "date": "2026-12-07",
+  "slug": "porte-cles-700-supplices",
+  "source": "be-douane-havre-jouets",
+  "youtube_id": "YXIh8jYKENU",
+  "origin": "W9 · Brigades d'élite (Éléphant)",
+  "start": 192.0,
+  "end": 274.0,
+  "duration": 84.5,
+  "url": "https://raw.githubusercontent.com/shinkoco/rush-videos/publish/2026-12-07/porte-cles-700-supplices.mp4",
+  "tiktok": {
+   "time": "15:40",
+   "zernio_post": "6b166d4ff83aeff928a6cced",
+   "status": "programmé"
+  },
+  "youtube": null
+ },
+ {
+  "date": "2026-12-07",
+  "slug": "700-heures-pour-devenir-pilote",
+  "source": "cc-vsl-pilote",
+  "youtube_id": "ktD8NJXSNJg",
+  "origin": "Voyage sans limite (YouTube, Creative Commons BY)",
+  "license": "Creative Commons Attribution license (reuse allowed)",
+  "start": 344.2,
+  "end": 425.0,
+  "duration": 83.3,
+  "url": "https://raw.githubusercontent.com/shinkoco/rush-videos/publish/2026-12-07/700-heures-pour-devenir-pilote.mp4",
+  "tiktok": {
+   "time": "19:40",
+   "zernio_post": "6b166d5a1785dd7f930e2561",
+   "status": "programmé"
+  },
+  "youtube": {
+   "time": "12:55",
+   "zernio_post": "6b166d6bc3da604fb8244fdd",
+   "status": "programmé"
+  }
+ },
+ {
+  "date": "2026-12-07",
+  "slug": "premier-solo-decollage",
+  "source": "cc-vsl-pilote",
+  "youtube_id": "ktD8NJXSNJg",
+  "origin": "Voyage sans limite (YouTube, Creative Commons BY)",
+  "license": "Creative Commons Attribution license (reuse allowed)",
+  "start": 608.5,
+  "end": 689.0,
+  "duration": 83.0,
+  "url": "https://raw.githubusercontent.com/shinkoco/rush-videos/publish/2026-12-07/premier-solo-decollage.mp4",
+  "tiktok": {
+   "time": "22:10",
+   "zernio_post": "6b166d637932f1d0876feeca",
+   "status": "programmé"
+  },
+  "youtube": {
+   "time": "19:55",
+   "zernio_post": "6b166d7ce9db7a36f94ba92d",
+   "status": "programmé"
+  }
  }
 ]

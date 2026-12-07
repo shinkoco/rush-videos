@@ -4,20 +4,11 @@
 # début/fin = auto : le Mac télécharge la vidéo ENTIÈRE (25 min max) ; la tâche choisit le meilleur moment.
 # Sujets : contrôles routiers, urgences, pompiers, douane, métiers, galères du quotidien, situations absurdes.
 # PAS de violence ni de scènes choquantes, pas de mineurs identifiables en difficulté, pas de politique.
-ec-bretagne-chauffards | https://www.youtube.com/watch?v=tYK3yPM_e-4 | auto | auto
-ec-peripherique-chauffards | https://www.youtube.com/watch?v=HUWt9m7XifU | auto | auto
-ec-flashe-157 | https://www.youtube.com/watch?v=-yrVnHU5O08 | auto | auto
-ec-nice-refus-obtemperer | https://www.youtube.com/watch?v=22xmHQmSluI | auto | auto
-ec-urgences-marseille | https://www.youtube.com/watch?v=GRp5egmdSJg | auto | auto
 be-douane-havre-jouets | https://www.youtube.com/watch?v=YXIh8jYKENU | auto | auto
 rmc-conducteur-ivre | https://www.youtube.com/watch?v=1bVAY04X6zw | auto | auto
-ec-chiens-policiers | https://www.youtube.com/watch?v=PCcBgz2-H9g | auto | auto
-cc-vsl-svalbard | https://www.youtube.com/watch?v=kqIDZhnoruI | 0 | 1200
 cc-vsl-jakarta | https://www.youtube.com/watch?v=7dOqsFgAomo | 0 | 1200
-cc-vsl-marrakech | https://www.youtube.com/watch?v=3ktVLelgqRo | 0 | 1200
 cc-vsl-pilote | https://www.youtube.com/watch?v=ktD8NJXSNJg | auto | auto
 cc-vsl-nepal-riviere | https://www.youtube.com/watch?v=B44j_c66PgM | 0 | 1200
-cc-vr-brunei | https://www.youtube.com/watch?v=0Fsua8fO16k | auto | auto
 cc-vr-uruguay | https://www.youtube.com/watch?v=wAH5tOLU6ks | auto | auto
 cc-vr-arabie | https://www.youtube.com/watch?v=vlFSkSUnJUA | auto | auto
 cc-tpz-quick | https://www.youtube.com/watch?v=RQj7ktm-E0E | auto | auto

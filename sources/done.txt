@@ -1,3 +1,11 @@
 # Sources épuisées ou écartées : le Mac les supprime de la release « sources ».
 ec-urgences-marseille
 rmc-conducteur-ivre
+ec-bretagne-chauffards
+ec-peripherique-chauffards
+ec-flashe-157
+ec-nice-refus-obtemperer
+ec-chiens-policiers
+cc-vsl-marrakech
+cc-vsl-svalbard
+cc-vr-brunei

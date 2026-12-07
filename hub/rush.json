@@ -1,14 +1,14 @@
 {
- "updated": "2026-12-06T09:35+01:00",
- "date_label": "Dimanche 6 décembre",
+ "updated": "2026-12-07T09:30+01:00",
+ "date_label": "Lundi 7 décembre",
  "alerts": [],
  "channel": {
   "name": "RUSH",
   "headline": [
-   "Test volume lancé : ",
+   "Jour 2 du test volume : ",
    "4 TikTok + 2 Shorts programmés"
   ],
-  "summary": "Jour 1 du test volume (06/12 → 19/12) : 4 vidéos montées et programmées en automatique, 2 en Shorts.",
+  "summary": "4 vidéos montées et programmées en automatique sur TikTok, 2 Shorts Creative Commons sur YouTube. Les sources « Enquête Choc » (remises en ligne de 90' Enquêtes, groupe TF1) ont été écartées.",
   "kpis": [
    {
     "platform": "TikTok",
@@ -36,53 +36,55 @@
    {
     "time": "11:40",
     "platform": "TikTok",
-    "title": "Canard de bain 140 fois trop toxique",
+    "title": "Une peluche, 7 kg de traction et le feu",
     "status": "programmé"
    },
    {
     "time": "12:55",
     "platform": "YouTube",
-    "title": "Course à 138 sur le périph",
+    "title": "Pilote : 700 heures d'étude",
     "status": "programmé"
    },
    {
     "time": "15:40",
     "platform": "TikTok",
-    "title": "151 km/h sur une départementale",
+    "title": "Un porte-clés, 700 supplices au labo",
     "status": "programmé"
    },
    {
     "time": "19:40",
     "platform": "TikTok",
-    "title": "Course à 138 sur le périph",
+    "title": "Pilote : 700 heures d'étude",
     "status": "programmé"
    },
    {
     "time": "19:55",
     "platform": "YouTube",
-    "title": "Flashé à 157, 1 point restant",
+    "title": "Premier solo : il décolle seul",
     "status": "programmé"
    },
    {
     "time": "22:10",
     "platform": "TikTok",
-    "title": "Flashé à 157, 1 point restant",
+    "title": "Premier solo : il décolle seul",
     "status": "programmé"
    }
   ],
   "upcoming": [
    {
-    "day": "Lundi 7 décembre",
-    "text": "4 TikTok + 2 Shorts (test volume)"
+    "day": "Mardi 8",
+    "text": "4 TikTok + Shorts CC, et remplissage de sources/todo.txt"
    },
    {
-    "day": "Mardi 8 décembre",
-    "text": "Remplissage de ~6 sources + 4 TikTok + 2 Shorts"
+    "day": "Samedi 19",
+    "text": "Fin du test volume : bilan vues / abonnés dans le hub"
    }
   ],
   "notes": [
-   "Abonnés YouTube : 15.",
-   "Sources : 2 écartées (urgences avec décès, conductrice alcoolisée) ; 4 restantes + extraits encore exploitables dans douane, périph et 157."
+   "Sources Enquête Choc (TMC / 90' Enquêtes) retirées de todo.txt et versées dans done.txt.",
+   "Marrakech, Svalbard et Brunei écartés : sous-titres déjà incrustés ou sujet interdit.",
+   "Il reste 3 sources Creative Commons non utilisées (Vie Réelle, TPZ) et 1 reportage douane.",
+   "Vues du 06/12 pas encore remontées par Zernio."
   ],
   "analyses": [],
   "trend": {
