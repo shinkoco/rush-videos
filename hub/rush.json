@@ -86,7 +86,23 @@
    "Il reste 3 sources Creative Commons non utilisées (Vie Réelle, TPZ) et 1 reportage douane.",
    "Vues du 06/12 pas encore remontées par Zernio."
   ],
-  "analyses": [],
+  "analyses": [
+   {
+    "date": "2026-12-07",
+    "title": "Bilan du lundi : droits et sources",
+    "tag": "Test volume",
+    "summary": "Le blocage Content ID du 06/12 oblige à changer de gisement : les sources « Enquête Choc » étaient des remises en ligne de 90' Enquêtes (TMC), toutes écartées.",
+    "points": [
+     "4 TikTok et 2 Shorts programmés aujourd'hui, tous hors groupe TF1.",
+     "YouTube ne reçoit que des immersions Creative Commons de créateurs (Voyage sans limite).",
+     "Trois sources CC ont dû être écartées : sous-titres déjà incrustés (Marrakech, Svalbard) ou sujet interdit (Brunei).",
+     "Vues du 06/12 pas encore remontées par Zernio : bilan chiffré repoussé."
+    ],
+    "decisions": [
+     "Chercher en priorité des immersions CC sans sous-titres incrustés au prochain remplissage de todo.txt (mardi 8)."
+    ]
+   }
+  ],
   "trend": {
    "labels": [],
    "series": {}
