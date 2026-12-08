@@ -148,5 +148,66 @@
    "zernio_post": "6b166d7ce9db7a36f94ba92d",
    "status": "programmé"
   }
+ },
+ {
+  "date": "2026-12-08",
+  "slug": "6-bouteilles-et-mbappe",
+  "source": "cc-vsl-jakarta",
+  "youtube_id": "7dOqsFgAomo",
+  "origin": "Voyage sans limite (YouTube, Creative Commons BY)",
+  "license": "Creative Commons Attribution license (reuse allowed)",
+  "start": 157.0,
+  "end": 242.5,
+  "duration": 88.0,
+  "url": "https://raw.githubusercontent.com/shinkoco/rush-videos/publish/2026-12-08/6-bouteilles-et-mbappe.mp4",
+  "tiktok": {
+   "time": "11:40",
+   "zernio_post": "6b17b8b8479cdefb5fd99595",
+   "status": "programmé"
+  },
+  "youtube": {
+   "time": "12:55",
+   "zernio_post": "6b17b8ba479cdefb5fd995ab",
+   "status": "programmé"
+  }
+ },
+ {
+  "date": "2026-12-08",
+  "slug": "2100-peluches-au-broyeur",
+  "source": "be-douane-havre-jouets",
+  "youtube_id": "YXIh8jYKENU",
+  "origin": "W9 · Brigades d'élite (Éléphant)",
+  "start": 597.5,
+  "end": 683.0,
+  "duration": 88.0,
+  "url": "https://raw.githubusercontent.com/shinkoco/rush-videos/publish/2026-12-08/2100-peluches-au-broyeur.mp4",
+  "tiktok": {
+   "time": "15:40",
+   "zernio_post": "6b17b8b9479cdefb5fd9959d",
+   "status": "programmé"
+  },
+  "youtube": null
+ },
+ {
+  "date": "2026-12-08",
+  "slug": "2-minutes-dans-le-nuage",
+  "source": "cc-vsl-pilote",
+  "youtube_id": "ktD8NJXSNJg",
+  "origin": "Voyage sans limite (YouTube, Creative Commons BY)",
+  "license": "Creative Commons Attribution license (reuse allowed)",
+  "start": 822.3,
+  "end": 900.6,
+  "duration": 80.8,
+  "url": "https://raw.githubusercontent.com/shinkoco/rush-videos/publish/2026-12-08/2-minutes-dans-le-nuage.mp4",
+  "tiktok": {
+   "time": "19:40",
+   "zernio_post": "6b17b8ba479cdefb5fd995a6",
+   "status": "programmé"
+  },
+  "youtube": {
+   "time": "19:55",
+   "zernio_post": "6b17b8bb479cdefb5fd995b2",
+   "status": "programmé"
+  }
  }
 ]

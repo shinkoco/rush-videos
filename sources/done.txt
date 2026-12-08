@@ -9,3 +9,4 @@ ec-chiens-policiers
 cc-vsl-marrakech
 cc-vsl-svalbard
 cc-vr-brunei
+cc-tpz-quick

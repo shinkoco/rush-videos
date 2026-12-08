@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-07T09:30+01:00",
- "date_label": "Lundi 7 décembre",
+ "updated": "2026-12-08T09:05+01:00",
+ "date_label": "Mardi 8 décembre",
  "alerts": [],
  "channel": {
   "name": "RUSH",
@@ -36,37 +36,31 @@
    {
     "time": "11:40",
     "platform": "TikTok",
-    "title": "Une peluche, 7 kg de traction et le feu",
+    "title": "6 bouteilles de gaz… et Mbappé (Jakarta)",
     "status": "programmé"
    },
    {
     "time": "12:55",
     "platform": "YouTube",
-    "title": "Pilote : 700 heures d'étude",
+    "title": "Jakarta : 6 bouteilles de gaz sur un scooter… et Mbappé",
     "status": "programmé"
    },
    {
     "time": "15:40",
     "platform": "TikTok",
-    "title": "Un porte-clés, 700 supplices au labo",
+    "title": "2 100 peluches au broyeur (douane du Havre)",
     "status": "programmé"
    },
    {
     "time": "19:40",
     "platform": "TikTok",
-    "title": "Pilote : 700 heures d'étude",
+    "title": "Pilote : 2 minutes de survie dans un nuage",
     "status": "programmé"
    },
    {
     "time": "19:55",
     "platform": "YouTube",
-    "title": "Premier solo : il décolle seul",
-    "status": "programmé"
-   },
-   {
-    "time": "22:10",
-    "platform": "TikTok",
-    "title": "Premier solo : il décolle seul",
+    "title": "Pilote : seul face au nuage, 2 minutes de survie",
     "status": "programmé"
    }
   ],
@@ -81,10 +75,9 @@
    }
   ],
   "notes": [
-   "Sources Enquête Choc (TMC / 90' Enquêtes) retirées de todo.txt et versées dans done.txt.",
-   "Marrakech, Svalbard et Brunei écartés : sous-titres déjà incrustés ou sujet interdit.",
-   "Il reste 3 sources Creative Commons non utilisées (Vie Réelle, TPZ) et 1 reportage douane.",
-   "Vues du 06/12 pas encore remontées par Zernio."
+   "Test volume J3 : 3 TikTok au lieu de 4 (22:10 laissé vide, pas de 4e moment assez fort).",
+   "2 Shorts YouTube, tous deux en Creative Commons BY (Voyage sans limite), source créditée.",
+   "todo.txt complété : 6 sources dont 3 CC (La Rinconada, Addis-Abeba, Burundi) ; TPZ Quick écarté (politique/religion)."
   ],
   "analyses": [
    {
